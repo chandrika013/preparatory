@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3rd Sem Data Structures & Applications - Preparatory Question Paper</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Print Optimizations */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Clean Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .module-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 1.25rem !important;
+      }
+      .question-set-card {
+        opacity: 1 !important;
+        border: 1px solid #e2e8f0 !important;
+        background: #ffffff !important;
+      }
+      .subq-row {
+        break-inside: avoid;
+      }
+      main {
+        padding-top: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Sticky Top Command Bar: Timer, Marks Tracker & Quick Actions -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand / Course Tag -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          DS
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200">
+              BCS304 / 21CS32
+            </span>
+            <span class="text-xs font-medium text-slate-500 hidden sm:inline">III Semester B.E. / B.Tech.</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+            Data Structures & Applications
+          </h1>
+        </div>
+      </div>
+
+      <!-- Live Countdown Timer & Marks Tracker -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+        
+        <!-- 3-Hour Exam Timer -->
+        <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-slate-900 tracking-tight">03:00:00</span>
+          </div>
+          <div class="flex items-center gap-1 border-l border-slate-300 pl-2">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" title="Start or Pause Exam Timer"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">
+              Start
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer to 03:00:00"
+              class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Marks Tracker -->
+        <div class="flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">Prepared Marks</div>
+            <div class="flex items-baseline gap-1">
+              <span id="prepared-marks" class="font-mono font-extrabold text-sm sm:text-base text-emerald-800">0</span>
+              <span class="text-xs font-medium text-emerald-600">/ 100</span>
+            </div>
+          </div>
+          <div class="w-12 sm:w-16 h-2 bg-emerald-200 rounded-full overflow-hidden">
+            <div id="marks-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Print Button -->
+        <button onclick="prepareAndPrint()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden md:inline">Print / Save Paper</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Formal University Question Paper Header Banner -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="text-center border-b border-slate-200 pb-5">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 mb-1">
+          Preparatory Examination Question Paper
+        </p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          THIRD SEMESTER B.E. / B.TECH. DEGREE EXAMINATION
+        </h2>
+        <h3 class="text-base sm:text-lg font-bold text-slate-700 mt-1">
+          DATA STRUCTURES AND APPLICATIONS
+        </h3>
+      </div>
+
+      <!-- Exam Metadata Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 py-4 border-b border-slate-200 text-sm">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <span class="block text-xs text-slate-500 font-medium">Course Code</span>
+          <span class="font-bold text-slate-900 font-mono">BCS304 / 21CS32</span>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <span class="block text-xs text-slate-500 font-medium">Duration</span>
+          <span class="font-bold text-slate-900">3 Hours (180 Mins)</span>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <span class="block text-xs text-slate-500 font-medium">Maximum Marks</span>
+          <span class="font-bold text-slate-900">100 Marks (5 × 20)</span>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <span class="block text-xs text-slate-500 font-medium">Cognitive Levels</span>
+          <span class="font-bold text-slate-900">Long Descriptive (L1–L4)</span>
+        </div>
+      </div>
+
+      <!-- Candidate Instructions & Module Selection Status -->
+      <div class="pt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="text-sm text-slate-600 leading-relaxed">
+          <span class="font-bold text-slate-900">Instructions to Candidates:</span> Answer any
+          <span class="font-semibold text-slate-900">FIVE</span> full questions, choosing
+          <span class="font-semibold text-slate-900">ONE</span> full question from each module. Each module carries
+          <span class="font-semibold text-slate-900">20 marks</span>. Illustrate answers with neat diagrams, C/C++ algorithms, and trace examples wherever applicable.
+        </div>
+
+        <!-- Module Choice Validation Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 no-print" id="module-validation-bar">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Search, Filter & Study Controls -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Keyword Search -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="search-input" type="text" oninput="applyFilters()"
+            placeholder="Search topics, algorithms, or keywords (e.g., KMP, AVL, Circular Queue, BST)..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Module & Bloom's Level Filters -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Module Selector -->
+          <select id="module-filter" onchange="applyFilters()"
+            class="px-3 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">All 5 Modules</option>
+            <option value="1">Module 1: Arrays & Strings</option>
+            <option value="2">Module 2: Stacks & Queues</option>
+            <option value="3">Module 3: Linked Lists</option>
+            <option value="4">Module 4: Trees & BST</option>
+            <option value="5">Module 5: Graphs & Hashing</option>
+          </select>
+
+          <!-- Bloom's Level Filter -->
+          <select id="bloom-filter" onchange="applyFilters()"
+            class="px-3 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">All Bloom's Levels</option>
+            <option value="L1">L1 – Remembering</option>
+            <option value="L2">L2 – Understanding</option>
+            <option value="L3">L3 – Applying</option>
+            <option value="L4">L4 – Analyzing</option>
+          </select>
+
+          <!-- Global Toggle Model Hints -->
+          <button id="toggle-all-hints-btn" onclick="toggleAllHints()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span id="toggle-all-hints-label">Show All Hints</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Module Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-400 mr-1">Jump to:</span>
+          <a href="#module-1" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 transition">Module 1</a>
+          <a href="#module-2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 transition">Module 2</a>
+          <a href="#module-3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 transition">Module 3</a>
+          <a href="#module-4" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 transition">Module 4</a>
+          <a href="#module-5" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 transition">Module 5</a>
+        </div>
+        <button onclick="resetAllProgress()" class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline">
+          Reset Saved Progress & Notes
+        </button>
+      </div>
+    </section>
+
+    <!-- Question Paper Modules Container (Populated dynamically) -->
+    <div id="modules-container" class="space-y-8"></div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h4 class="text-base font-bold text-slate-900">No matching questions found</h4>
+      <p class="text-sm text-slate-500 mt-1">Try clearing your keyword search or resetting the Module / Bloom's filter.</p>
+      <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Footer Summary -->
+    <footer class="bg-white rounded-2xl border border-slate-200 p-5 text-center text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">END OF PREPARATORY QUESTION PAPER • BCS304 / 21CS32</p>
+      <p class="mt-1">Your module choices, completed checkboxes, and scratchpad notes are automatically saved in your browser.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE QUESTION PAPER DATASET (5 Modules, 10 Full Questions, 30 Sub-Qs)
+    // =========================================================================
+    const QUESTION_PAPER = [
+      {
+        moduleNumber: 1,
+        title: "Introduction to Data Structures, Arrays, Strings & Structures",
+        marks: 20,
+        sets: [
+          {
+            qNum: 1,
+            label: "Question 1",
+            questions: [
+              {
+                id: "1.a",
+                label: "1.a)",
+                text: "What is a data structure? Explain the classification of data structures into primitive and non-primitive types with neat diagrams and real-world examples.",
+                marks: 6,
+                bloom: ["L1", "L2"],
+                hint: "Define Data Structure (logical/mathematical model of organizing data). Draw hierarchy tree: Primitive (int, float, char, pointer) vs Non-Primitive -> Linear (Arrays, Stacks, Queues, Linked Lists) & Non-Linear (Trees, Graphs). Give real-world examples (e.g., Undo stack, Google Maps graph)."
+              },
+              {
+                id: "1.b",
+                label: "1.b)",
+                text: "Differentiate between static and dynamic memory allocation. Explain the working of malloc(), calloc(), realloc(), and free() functions in C with syntax and code snippets.",
+                marks: 8,
+                bloom: ["L2", "L3"],
+                hint: "Compare compile-time (stack/data segment) vs run-time (heap) allocation. Detail syntax: ptr = (cast*)malloc(size); calloc(n, size) [zero-initialized]; realloc(ptr, new_size); free(ptr) [avoids memory leaks/dangling pointers]."
+              },
+              {
+                id: "1.c",
+                label: "1.c)",
+                text: "Define a sparse matrix. Write a C function to represent a sparse matrix using the triplet (3-tuple) representation and perform fast transpose on it.",
+                marks: 6,
+                bloom: ["L3"],
+                hint: "Sparse matrix has majority zero elements. 3-tuple stores <row, col, value> with row 0 holding <total_rows, total_cols, non_zero_count>. Fast transpose uses rowTerms[] and startingPos[] arrays to achieve O(columns + terms) time complexity."
+              }
+            ]
+          },
+          {
+            qNum: 2,
+            label: "Question 2",
+            questions: [
+              {
+                id: "2.a",
+                label: "2.a)",
+                text: "What are polynomials? Explain how a polynomial can be represented using an array of structures and write a C function to add two polynomials.",
+                marks: 8,
+                bloom: ["L2", "L3"],
+                hint: "Define struct term { float coeff; int expon; }; Use two-pointer merge logic comparing exponents: if expA == expB add coeffs; if expA > expB copy term A; else copy term B. Time complexity: O(m + n)."
+              },
+              {
+                id: "2.b",
+                label: "2.b)",
+                text: "Explain the Knuth-Morris-Pratt (KMP) pattern matching algorithm. Construct the failure function (LPS array) for the pattern 'ABABCABAB' and trace the search process.",
+                marks: 6,
+                bloom: ["L3", "L4"],
+                hint: "KMP avoids redundant comparisons in O(n + m) time using Longest Proper Prefix which is also Suffix (LPS). For 'ABABCABAB': indices 0..8 -> LPS = [0, 0, 1, 2, 0, 1, 2, 3, 4]."
+              },
+              {
+                id: "2.c",
+                label: "2.c)",
+                text: "Compare structures and unions in C with respect to memory allocation, initialization, and member access. Illustrate with a suitable example program.",
+                marks: 6,
+                bloom: ["L2"],
+                hint: "struct allocates sum of member sizes (plus padding); union allocates shared memory equal to the largest member's size. Only one union member holds a valid value at any instant."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleNumber: 2,
+        title: "Stacks and Queues",
+        marks: 20,
+        sets: [
+          {
+            qNum: 3,
+            label: "Question 3",
+            questions: [
+              {
+                id: "3.a",
+                label: "3.a)",
+                text: "Define a Stack. Write a complete C program to implement PUSH, POP, and DISPLAY operations on a stack using dynamic arrays.",
+                marks: 7,
+                bloom: ["L2", "L3"],
+                hint: "LIFO linear structure. Allocate initial capacity with malloc(); on stackFull(), double capacity using realloc(stack, 2 * capacity * sizeof(element)). Handle underflow (top == -1) in POP."
+              },
+              {
+                id: "3.b",
+                label: "3.b)",
+                text: "Write an algorithm to convert an infix expression into a postfix expression using a stack. Trace the conversion for the expression: ((A + B) * C - (D - E)) ^ (F + G).",
+                marks: 7,
+                bloom: ["L3"],
+                hint: "Use operator precedence (^ right-associative highest, then * /, then + -). Step-by-step trace yields Postfix: A B + C * D E - - F G + ^."
+              },
+              {
+                id: "3.c",
+                label: "3.c)",
+                text: "Explain how recursion works internally using the system stack. Write a recursive C program to solve the Tower of Hanoi problem for N disks and trace it for N = 3.",
+                marks: 6,
+                bloom: ["L2", "L3"],
+                hint: "Each recursive call pushes an Activation Record (parameters, local vars, return address) onto the call stack. Tower of Hanoi takes 2^N - 1 moves (for N=3, 7 moves: A->C, A->B, C->B, A->C, B->A, B->C, A->C)."
+              }
+            ]
+          },
+          {
+            qNum: 4,
+            label: "Question 4",
+            questions: [
+              {
+                id: "4.a",
+                label: "4.a)",
+                text: "What are the drawbacks of a linear queue? Explain how a Circular Queue overcomes these limitations and write C functions for enqueue and dequeue operations.",
+                marks: 8,
+                bloom: ["L2", "L3"],
+                hint: "In a linear queue, rear == MAX-1 triggers false overflow even when front > 0 has freed slots. Circular queue wraps indices using modulo: rear = (rear + 1) % MAX; front = (front + 1) % MAX."
+              },
+              {
+                id: "4.b",
+                label: "4.b)",
+                text: "Write an algorithm to evaluate a valid postfix expression. Trace the evaluation for the postfix expression: 6 2 3 + - 3 8 2 / + * 2 ^ 3 +.",
+                marks: 6,
+                bloom: ["L3"],
+                hint: "Push operands; on operator pop op2 then op1 and push (op1 op op2). Trace: 2+3=5 -> 6-5=1 -> 8/2=4 -> 3+4=7 -> 1*7=7 -> 7^2=49 -> 49+3 = 52."
+              },
+              {
+                id: "4.c",
+                label: "4.c)",
+                text: "Define a Double-Ended Queue (Deque) and a Priority Queue. Explain their types and real-time operating system applications.",
+                marks: 6,
+                bloom: ["L1", "L2"],
+                hint: "Deque allows insertion/deletion at both ends (Input-restricted & Output-restricted). Priority Queue processes highest/lowest priority element first (Ascending & Descending). Apps: CPU job scheduling, Dijkstra's algorithm, palindrome checking."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleNumber: 3,
+        title: "Linked Lists",
+        marks: 20,
+        sets: [
+          {
+            qNum: 5,
+            label: "Question 5",
+            questions: [
+              {
+                id: "5.a",
+                label: "5.a)",
+                text: "What is a Singly Linked List? Compare linked lists with arrays in terms of memory utilization, insertion/deletion efficiency, and cache locality.",
+                marks: 6,
+                bloom: ["L2", "L4"],
+                hint: "SLL consists of nodes with [data | next]. Arrays have O(1) access and superior CPU cache locality (contiguous), whereas Linked Lists offer O(1) pointer-based insertion/deletion without shifting and dynamic sizing (at the cost of extra pointer memory)."
+              },
+              {
+                id: "5.b",
+                label: "5.b)",
+                text: "Write C functions to perform the following operations on a Singly Linked List: (i) Insert a node at a given position, (ii) Delete a node with a specified key value, and (iii) Reverse the list.",
+                marks: 8,
+                bloom: ["L3"],
+                hint: "(i) Traverse to pos-1 and relink newNode->next = temp->next; temp->next = newNode. (ii) Track prev and curr pointers; handle head deletion edge case. (iii) Iterative 3-pointer reversal (prev, curr, next) in O(n) time and O(1) space."
+              },
+              {
+                id: "5.c",
+                label: "5.c)",
+                text: "Explain how stacks and queues can be implemented dynamically using linked lists. Write routines for linked stack push and pop operations.",
+                marks: 6,
+                bloom: ["L2", "L3"],
+                hint: "Linked Stack: Perform both PUSH (insertFront) and POP (deleteFront) at the head pointer in O(1) time. Linked Queue: Maintain front and rear pointers; enqueue at rear, dequeue at front in O(1) time."
+              }
+            ]
+          },
+          {
+            qNum: 6,
+            label: "Question 6",
+            questions: [
+              {
+                id: "6.a",
+                label: "6.a)",
+                text: "Define a Doubly Linked List (DLL). Write C functions to insert a node at the front and delete a node from the rear end of a Doubly Linked List.",
+                marks: 7,
+                bloom: ["L2", "L3"],
+                hint: "Node structure: [prev | data | next]. Insert front updates newNode->next = head; head->prev = newNode; head = newNode. Delete rear traverses to tail (or uses tail pointer) and sets tail->prev->next = NULL."
+              },
+              {
+                id: "6.b",
+                label: "6.b)",
+                text: "What is a Circular Linked List with a header node? Explain how two sparse matrices or polynomials can be represented and added using circular linked lists.",
+                marks: 7,
+                bloom: ["L3", "L4"],
+                hint: "Header node (with exponent = -1) acts as sentinel so empty list points header->next = header, eliminating NULL checks. Circular polynomial addition advances pointers until both return to their respective header nodes."
+              },
+              {
+                id: "6.c",
+                label: "6.c)",
+                text: "Write a C function to concatenate two singly linked lists and search for a specific element in the concatenated list.",
+                marks: 6,
+                bloom: ["L3"],
+                hint: "If list1 is NULL return list2; else traverse list1 to last node (curr->next != NULL) and link curr->next = list2. Linear search traverses from head returning 1-based position or -1."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleNumber: 4,
+        title: "Trees and Binary Search Trees",
+        marks: 20,
+        sets: [
+          {
+            qNum: 7,
+            label: "Question 7",
+            questions: [
+              {
+                id: "7.a",
+                label: "7.a)",
+                text: "Define the following tree terminologies with examples: (i) Degree of a node, (ii) Height of a tree, (iii) Strictly Binary Tree, (iv) Complete Binary Tree, and (v) Skewed Binary Tree.",
+                marks: 6,
+                bloom: ["L1", "L2"],
+                hint: "(i) Number of subtrees of a node. (ii) Max level/depth from root to deepest leaf. (iii) Every internal node has 0 or 2 children. (iv) All levels filled except possibly last, filled left-to-right. (v) All nodes have only left or only right child."
+              },
+              {
+                id: "7.b",
+                label: "7.b)",
+                text: "Explain Inorder, Preorder, and Postorder tree traversals. Write recursive C functions for each and construct the binary tree from the given traversals — Inorder: D B E A F C G | Preorder: A B D E C F G.",
+                marks: 8,
+                bloom: ["L3", "L4"],
+                hint: "Preorder first element 'A' is Root. Splitting Inorder at 'A' gives Left Subtree (D B E) and Right Subtree (F C G). Recursively: B is left child of A (with left D, right E); C is right child of A (with left F, right G)."
+              },
+              {
+                id: "7.c",
+                label: "7.c)",
+                text: "What is a Threaded Binary Tree? Explain the advantages of right-in-threaded binary trees and write a C routine for inorder traversal without recursion or stack.",
+                marks: 6,
+                bloom: ["L2", "L3"],
+                hint: "Replaces NULL right child pointers with threads pointing to the node's Inorder Successor (using boolean rightThread flag). Eliminates O(h) recursion stack overhead during traversal."
+              }
+            ]
+          },
+          {
+            qNum: 8,
+            label: "Question 8",
+            questions: [
+              {
+                id: "8.a",
+                label: "8.a)",
+                text: "Define a Binary Search Tree (BST). Write C functions to insert an element and search for a key in a BST. Construct a BST for the elements: 45, 22, 78, 12, 34, 65, 89, 28, 50.",
+                marks: 8,
+                bloom: ["L3"],
+                hint: "BST property: left_subtree < root < right_subtree. Root = 45; Left subtree: 22 (left: 12, right: 34 -> left: 28); Right subtree: 78 (left: 65 -> left: 50, right: 89)."
+              },
+              {
+                id: "8.b",
+                label: "8.b)",
+                text: "Explain the three cases of deleting a node from a Binary Search Tree with neat step-by-step diagrams.",
+                marks: 6,
+                bloom: ["L2"],
+                hint: "Case 1: Leaf node (simply free and set parent link to NULL). Case 2: Node with one child (bypass node by linking parent directly to child). Case 3: Node with two children (copy Inorder Successor or Predecessor value and recursively delete that duplicate)."
+              },
+              {
+                id: "8.c",
+                label: "8.c)",
+                text: "What is a Selection Tree (Winner Tree and Loser Tree)? Explain its role in external sorting (k-way merging) with a neat diagram.",
+                marks: 6,
+                bloom: ["L2", "L3"],
+                hint: "Complete binary tree used to merge k sorted runs in O(n log k) time. Winner tree stores the smaller key at each internal parent node; Loser tree stores the loser at the parent and passes the winner up, requiring only one comparison per level on update."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleNumber: 5,
+        title: "Graphs, Hashing & Advanced Tree Structures",
+        marks: 20,
+        sets: [
+          {
+            qNum: 9,
+            label: "Question 9",
+            questions: [
+              {
+                id: "9.a",
+                label: "9.a)",
+                text: "Define a Graph. Explain Adjacency Matrix and Adjacency List representations of a graph with a neat example and compare their space complexities.",
+                marks: 6,
+                bloom: ["L1", "L2"],
+                hint: "G = (V, E). Adjacency Matrix uses a V×V 2D array taking O(V^2) space (fast edge lookup O(1), wasteful for sparse graphs). Adjacency List uses an array of V linked lists taking O(V + E) space."
+              },
+              {
+                id: "9.b",
+                label: "9.b)",
+                text: "Explain Breadth-First Search (BFS) and Depth-First Search (DFS) graph traversal algorithms. Write the algorithm for DFS and trace both BFS and DFS on a sample connected graph.",
+                marks: 8,
+                bloom: ["L3"],
+                hint: "BFS explores level-by-level using a Queue (shortest path in unweighted graphs). DFS explores depth-wise using Recursion/Stack with a visited[] array. Both run in O(V + E) using adjacency lists."
+              },
+              {
+                id: "9.c",
+                label: "9.c)",
+                text: "What is an AVL Tree? Explain the four types of rotations (LL, RR, LR, RL) required to restore balance after insertion with examples.",
+                marks: 6,
+                bloom: ["L2", "L3"],
+                hint: "Self-balancing BST where Balance Factor = height(Left) - height(Right) ∈ {-1, 0, +1}. Single rotations: LL (right rotate), RR (left rotate). Double rotations: LR (left rotate child, then right rotate root), RL (right rotate child, then left rotate root)."
+              }
+            ]
+          },
+          {
+            qNum: 10,
+            label: "Question 10",
+            questions: [
+              {
+                id: "10.a",
+                label: "10.a)",
+                text: "What is Hashing? Explain any three hash functions (Division, Mid-Square, Folding) and discuss collision resolution techniques using Linear Probing and Separate Chaining.",
+                marks: 8,
+                bloom: ["L2", "L3"],
+                hint: "Maps keys to table indices in O(1) average time. Division: h(k) = k mod m; Mid-Square: square k and extract middle digits; Folding: partition k and sum parts. Linear Probing probes (h(k) + i) % m (causes primary clustering); Separate Chaining stores colliding keys in a linked list per bucket."
+              },
+              {
+                id: "10.b",
+                label: "10.b)",
+                text: "Define a Red-Black Tree or B-Tree. State the properties of a B-Tree of order m and explain how search and insertion work in a B-Tree.",
+                marks: 6,
+                bloom: ["L2"],
+                hint: "B-Tree of order m: every node has at most m children, internal nodes (except root) have at least ceil(m/2) children, all leaves are at the exact same level. Overflow during insertion splits the node and promotes the median key upward."
+              },
+              {
+                id: "10.c",
+                label: "10.c)",
+                text: "What are Priority Queues implemented via Leftist Trees or Fibonacci Heaps? Explain the meld operation in a Min-Leftist Tree.",
+                marks: 6,
+                bloom: ["L3", "L4"],
+                hint: "Leftist Tree maintains the leftist property: shortest(leftChild) >= shortest(rightChild), keeping the right spine short (O(log n)). Meld recursively merges the right spines of two min-heaps in sorted order and swaps left/right children whenever shortest(left) < shortest(right)."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'ds_3rd_sem_prep_state_v1';
+
+    let appState = {
+      // Selected question set per module: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 } or 'both'
+      selectedSets: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
+      // Completed sub-questions map: { "1.a": true, ... }
+      completed: {},
+      // Scratchpad notes per sub-question: { "1.a": "..." }
+      notes: {},
+      // Open scratchpads map
+      openNotes: {},
+      // Open individual hints map
+      openHints: {},
+      // Global hints toggle
+      allHintsVisible: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Could not load state from localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save state to localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. COUNTDOWN TIMER LOGIC (3 HOURS = 10,800 SECONDS)
+    // =========================================================================
+    const INITIAL_SECONDS = 3 * 60 * 60;
+    let remainingSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function formatTime(totalSecs) {
+      const hrs = Math.floor(totalSecs / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      const btn = document.getElementById('timer-toggle-btn');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 900 && remainingSeconds > 0) {
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-amber-600');
+        display.classList.add('text-rose-600');
+      } else {
+        display.classList.remove('text-amber-600', 'text-rose-600');
+      }
+
+      btn.textContent = isTimerRunning ? 'Pause' : (remainingSeconds < INITIAL_SECONDS ? 'Resume' : 'Start');
+      btn.className = isTimerRunning
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition';
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        showToast('Exam timer paused.', 'info');
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = INITIAL_SECONDS;
+        isTimerRunning = true;
+        showToast('3-Hour Exam Timer started. Good luck!', 'success');
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            updateTimerUI();
+            showToast('Time is up! 3 hours have elapsed.', 'warning');
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+      showToast('Timer reset to 03:00:00.', 'info');
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION SYSTEM (REPLACES ALERT/CONFIRM)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        info: 'bg-slate-900 text-white border-slate-700',
+        warning: 'bg-amber-900 text-white border-amber-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border ${styles[type] || styles.info} transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE CONTROLS: CHOICE SELECTOR, MARKS TRACKER, HINTS & NOTES
+    // =========================================================================
+    function selectModuleChoice(moduleNum, choiceValue) {
+      appState.selectedSets[moduleNum] = choiceValue;
+      saveState();
+      renderPaper();
+      updateMetrics();
+      const label = choiceValue === 'both' ? 'Both Question Sets' : `Question ${choiceValue}`;
+      showToast(`Module ${moduleNum}: Selected ${label}`, 'info');
+    }
+
+    function toggleSubQuestionComplete(subId) {
+      appState.completed[subId] = !appState.completed[subId];
+      saveState();
+      renderPaper();
+      updateMetrics();
+    }
+
+    function toggleSingleHint(subId) {
+      appState.openHints[subId] = !appState.openHints[subId];
+      saveState();
+      renderPaper();
+    }
+
+    function toggleAllHints() {
+      appState.allHintsVisible = !appState.allHintsVisible;
+      QUESTION_PAPER.forEach(mod => {
+        mod.sets.forEach(set => {
+          set.questions.forEach(q => {
+            appState.openHints[q.id] = appState.allHintsVisible;
+          });
+        });
+      });
+      saveState();
+      renderPaper();
+      updateGlobalHintBtn();
+    }
+
+    function updateGlobalHintBtn() {
+      const label = document.getElementById('toggle-all-hints-label');
+      if (label) {
+        label.textContent = appState.allHintsVisible ? 'Hide All Hints' : 'Show All Hints';
+      }
+    }
+
+    function toggleScratchpad(subId) {
+      appState.openNotes[subId] = !appState.openNotes[subId];
+      saveState();
+      renderPaper();
+    }
+
+    function updateNoteText(subId, value) {
+      appState.notes[subId] = value;
+      saveState();
+    }
+
+    function resetAllProgress() {
+      appState.completed = {};
+      appState.notes = {};
+      appState.openNotes = {};
+      appState.openHints = {};
+      appState.allHintsVisible = false;
+      appState.selectedSets = { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 };
+      saveState();
+      updateGlobalHintBtn();
+      renderPaper();
+      updateMetrics();
+      showToast('All progress, module choices, and notes have been reset.', 'warning');
+    }
+
+    function updateMetrics() {
+      // Calculate prepared marks based on active selected set per module (max 20 per module = 100)
+      let totalPreparedMarks = 0;
+
+      QUESTION_PAPER.forEach(mod => {
+        const chosen = appState.selectedSets[mod.moduleNumber];
+        if (chosen === 'both') {
+          // Take the higher completed marks between the two OR sets so total stays out of 100
+          const set1Marks = mod.sets[0].questions.reduce((acc, q) => acc + (appState.completed[q.id] ? q.marks : 0), 0);
+          const set2Marks = mod.sets[1].questions.reduce((acc, q) => acc + (appState.completed[q.id] ? q.marks : 0), 0);
+          totalPreparedMarks += Math.max(set1Marks, set2Marks);
+        } else {
+          const activeSet = mod.sets.find(s => s.qNum === chosen) || mod.sets[0];
+          activeSet.questions.forEach(q => {
+            if (appState.completed[q.id]) {
+              totalPreparedMarks += q.marks;
+            }
+          });
+        }
+      });
+
+      document.getElementById('prepared-marks').textContent = totalPreparedMarks;
+      document.getElementById('marks-progress-bar').style.width = `${Math.min(100, totalPreparedMarks)}%`;
+
+      // Update Module Validation Pills in Header
+      const validationBar = document.getElementById('module-validation-bar');
+      validationBar.innerHTML = QUESTION_PAPER.map(mod => {
+        const chosen = appState.selectedSets[mod.moduleNumber];
+        const activeSet = chosen === 'both' ? mod.sets[0] : (mod.sets.find(s => s.qNum === chosen) || mod.sets[0]);
+        const modEarned = activeSet.questions.reduce((sum, q) => sum + (appState.completed[q.id] ? q.marks : 0), 0);
+        const isFull = modEarned === 20;
+        const badgeLabel = chosen === 'both' ? `M${mod.moduleNumber}: Q${mod.sets[0].qNum}/Q${mod.sets[1].qNum}` : `M${mod.moduleNumber}: Q${chosen}`;
+
+        return `
+          <a href="#module-${mod.moduleNumber}"
+             title="Module ${mod.moduleNumber} Active Selection (${modEarned}/20 Marks Prepared)"
+             class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+               isFull
+                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                 : 'bg-brand-50 text-brand-700 border-brand-200 hover:bg-brand-100'
+             }">
+            <span>${badgeLabel}</span>
+            <span class="text-[10px] opacity-80">(${modEarned}/20)</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function prepareAndPrint() {
+      showToast('Opening print dialog for clean exam paper...', 'info');
+      setTimeout(() => window.print(), 250);
+    }
+
+    // =========================================================================
+    // 6. FILTERING & RENDERING ENGINE
+    // =========================================================================
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('module-filter').value = 'all';
+      document.getElementById('bloom-filter').value = 'all';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchInput.value.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderPaper();
+    }
+
+    function getBloomBadgeStyle(level) {
+      const map = {
+        L1: 'bg-sky-50 text-sky-700 border-sky-200',
+        L2: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        L3: 'bg-amber-50 text-amber-700 border-amber-200',
+        L4: 'bg-purple-50 text-purple-700 border-purple-200'
+      };
+      return map[level] || 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function renderPaper() {
+      const container = document.getElementById('modules-container');
+      const emptyState = document.getElementById('empty-state');
+
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const moduleFilter = document.getElementById('module-filter').value;
+      const bloomFilter = document.getElementById('bloom-filter').value;
+
+      let totalVisibleQuestions = 0;
+      let html = '';
+
+      QUESTION_PAPER.forEach(mod => {
+        if (moduleFilter !== 'all' && String(mod.moduleNumber) !== moduleFilter) {
+          return;
+        }
+
+        const chosenSet = appState.selectedSets[mod.moduleNumber];
+
+        // Filter questions inside each set
+        const filteredSets = mod.sets.map(set => {
+          const matchingQuestions = set.questions.filter(q => {
+            const matchesBloom = bloomFilter === 'all' || q.bloom.includes(bloomFilter);
+            const matchesKeyword = !keyword ||
+              q.text.toLowerCase().includes(keyword) ||
+              q.hint.toLowerCase().includes(keyword) ||
+              q.id.toLowerCase().includes(keyword) ||
+              mod.title.toLowerCase().includes(keyword);
+            return matchesBloom && matchesKeyword;
+          });
+          return { ...set, questions: matchingQuestions };
+        }).filter(set => set.questions.length > 0);
+
+        if (filteredSets.length === 0) return;
+
+        filteredSets.forEach(s => totalVisibleQuestions += s.questions.length);
+
+        const qFirst = mod.sets[0].qNum;
+        const qSecond = mod.sets[1].qNum;
+
+        html += `
+          <section id="module-${mod.moduleNumber}" class="module-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-24">
+            
+            <!-- Module Header -->
+            <div class="bg-slate-900 text-white px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-600 text-white">
+                    Module – ${mod.moduleNumber}
+                  </span>
+                  <span class="text-xs font-mono text-slate-300">[20 Marks]</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white mt-1">
+                  ${mod.title}
+                </h3>
+              </div>
+
+              <!-- Interactive Internal OR Choice Selector -->
+              <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-auto no-print">
+                <span class="text-[11px] font-medium text-slate-400 px-2">Attempt:</span>
+                <button onclick="selectModuleChoice(${mod.moduleNumber}, ${qFirst})"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    chosenSet === qFirst
+                      ? 'bg-brand-600 text-white shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-700'
+                  }">
+                  Q.${qFirst}
+                </button>
+                <button onclick="selectModuleChoice(${mod.moduleNumber}, ${qSecond})"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    chosenSet === qSecond
+                      ? 'bg-brand-600 text-white shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-700'
+                  }">
+                  Q.${qSecond}
+                </button>
+                <button onclick="selectModuleChoice(${mod.moduleNumber}, 'both')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    chosenSet === 'both'
+                      ? 'bg-slate-600 text-white'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-700'
+                  }">
+                  Both
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Sets Container -->
+            <div class="p-5 sm:p-7 space-y-6">
+              ${filteredSets.map((set, setIdx) => {
+                const isSelected = chosenSet === 'both' || chosenSet === set.qNum;
+                const setTotalMarks = set.questions.reduce((acc, q) => acc + q.marks, 0);
+
+                return `
+                  <div class="question-set-card rounded-2xl border transition-all duration-200 ${
+                    isSelected
+                      ? 'border-brand-200 bg-white shadow-xs'
+                      : 'border-slate-200 bg-slate-50/70 opacity-65 hover:opacity-95'
+                  }">
+                    
+                    <!-- Set Subheader -->
+                    <div class="px-4 sm:px-5 py-3 border-b ${
+                      isSelected ? 'border-brand-100 bg-brand-50/40' : 'border-slate-200 bg-slate-100/60'
+                    } flex items-center justify-between rounded-t-2xl">
+                      <div class="flex items-center gap-2.5">
+                        <span class="font-bold text-sm text-slate-900">${set.label}</span>
+                        ${
+                          chosenSet !== 'both'
+                            ? isSelected
+                              ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 no-print">Selected Choice</span>`
+                              : `<button onclick="selectModuleChoice(${mod.moduleNumber}, ${set.qNum})" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-slate-600 hover:border-brand-400 hover:text-brand-700 transition no-print">Switch to Q.${set.qNum}</button>`
+                            : ''
+                        }
+                      </div>
+                      <span class="text-xs font-mono font-semibold text-slate-500">Total: ${setTotalMarks} Marks</span>
+                    </div>
+
+                    <!-- Sub-Questions List (a, b, c) -->
+                    <div class="divide-y divide-slate-100">
+                      ${set.questions.map(q => {
+                        const isDone = !!appState.completed[q.id];
+                        const isHintOpen = !!appState.openHints[q.id];
+                        const isNoteOpen = !!appState.openNotes[q.id];
+                        const noteContent = appState.notes[q.id] || '';
+                        const hasNote = noteContent.trim().length > 0;
+
+                        return `
+                          <div class="subq-row p-4 sm:p-5 transition ${isDone ? 'bg-emerald-50/30' : ''}">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                              
+                              <!-- Left: Checkbox + Question Number + Question Text -->
+                              <div class="flex items-start gap-3 flex-1">
+                                <button onclick="toggleSubQuestionComplete('${q.id}')"
+                                  title="${isDone ? 'Mark as Unprepared' : 'Mark as Prepared / Completed'}"
+                                  class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition no-print ${
+                                    isDone
+                                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                                      : 'border-slate-300 bg-white hover:border-brand-500'
+                                  }">
+                                  ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>' : ''}
+                                </button>
+
+                                <div class="flex-1">
+                                  <div class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                                    <span class="font-bold font-mono text-slate-900 mr-1.5">${q.label}</span>
+                                    <span class="${isDone ? 'text-slate-700' : 'text-slate-800'}">${q.text}</span>
+                                  </div>
+
+                                  <!-- Action Pills: Hint & Scratchpad -->
+                                  <div class="flex flex-wrap items-center gap-2 mt-3 no-print">
+                                    <button onclick="toggleSingleHint('${q.id}')"
+                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                                        isHintOpen
+                                          ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                          : 'bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border-slate-200'
+                                      }">
+                                      <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                      </svg>
+                                      <span>${isHintOpen ? 'Hide Key Concepts' : 'Model Hint & Algorithm'}</span>
+                                    </button>
+
+                                    <button onclick="toggleScratchpad('${q.id}')"
+                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                                        isNoteOpen || hasNote
+                                          ? 'bg-brand-50 text-brand-700 border-brand-200'
+                                          : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                                      }">
+                                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                      </svg>
+                                      <span>${hasNote ? 'Edit Answer Notes' : 'Scratchpad / Notes'}</span>
+                                    </button>
+                                  </div>
+
+                                  <!-- Collapsible Model Hint Box -->
+                                  ${
+                                    isHintOpen
+                                      ? `<div class="mt-3 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed no-print">
+                                           <span class="font-bold uppercase tracking-wider text-[11px] text-amber-800 block mb-1">Key Answer Points & Complexity:</span>
+                                           ${q.hint}
+                                         </div>`
+                                      : ''
+                                  }
+
+                                  <!-- Collapsible Student Scratchpad -->
+                                  ${
+                                    isNoteOpen
+                                      ? `<div class="mt-3 no-print">
+                                           <textarea rows="3"
+                                             oninput="updateNoteText('${q.id}', this.value)"
+                                             placeholder="Write your C code outline, trace steps, or key formulas for ${q.label} here..."
+                                             class="w-full p-3 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white text-slate-800">${noteContent}</textarea>
+                                         </div>`
+                                      : ''
+                                  }
+                                </div>
+                              </div>
+
+                              <!-- Right: Marks & Bloom's Level Badges -->
+                              <div class="flex sm:flex-col items-center sm:items-end justify-end gap-1.5 shrink-0 pl-8 sm:pl-0">
+                                <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200">
+                                  0${q.marks} Marks
+                                </span>
+                                <div class="flex items-center gap-1">
+                                  ${q.bloom.map(lvl => `
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getBloomBadgeStyle(lvl)}">
+                                      ${lvl}
+                                    </span>
+                                  `).join('')}
+                                </div>
+                              </div>
+
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+
+                  <!-- OR Divider between the two sets -->
+                  ${
+                    setIdx === 0 && filteredSets.length > 1
+                      ? `<div class="relative flex items-center justify-center py-1">
+                           <div class="border-t border-slate-300 w-full"></div>
+                           <span class="bg-white px-4 text-xs font-extrabold tracking-widest text-slate-500 uppercase">OR</span>
+                           <div class="border-t border-slate-300 w-full"></div>
+                         </div>`
+                      : ''
+                  }
+                `;
+              }).join('')}
+            </div>
+
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      if (totalVisibleQuestions === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateTimerUI();
+      updateGlobalHintBtn();
+      renderPaper();
+      updateMetrics();
+    });
+  </script>
+</body>
+</html>
